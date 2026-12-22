@@ -760,8 +760,8 @@ const ReflectiveCard = (props) => {
       const dt = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
       const slow = now < slowUntil;
-      const stiffness = slow ? 24 : 120;
-      const damping = slow ? 9 : 16;
+      const stiffness = slow ? 24 : 260;
+      const damping = slow ? 9 : 24;
       const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
       const h = dt / steps;
       for (let i = 0; i < steps; i++) {
@@ -856,8 +856,10 @@ const ReflectiveCard = (props) => {
       if (!rect.width || !rect.height) return;
       const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-      pointer.x = nx * size.width * 0.5;
-      pointer.y = ny * size.height * 0.5;
+      const smoothPointerX = nx * size.width * 0.5;
+      const smoothPointerY = ny * size.height * 0.5;
+      pointer.x += (smoothPointerX - pointer.x) * 0.3;
+      pointer.y += (smoothPointerY - pointer.y) * 0.3;
       aim(nx, ny);
     };
 
