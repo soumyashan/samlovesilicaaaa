@@ -29,7 +29,7 @@ export default function Page() {
       <ReflectiveCard
         name="Silica Ahmed"
         role="baby"
-        imageSrc="/images/WhatsApp Image 2026-12-22 at 3.35.28 AM.jpeg"
+        imageSrc="/images/sili.jpeg"
         webcam={false}
         idLabel="ek marungi"
         idValue="01052006 🤍"
